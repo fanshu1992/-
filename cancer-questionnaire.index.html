@@ -1,0 +1,1272 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+<title>💕 梁曾捷-亲亲男友-专属情侣问卷</title>
+<style>
+  :root {
+    --crab: #e74c6f;
+    --crab-light: #fce4ec;
+    --moon: #f5e6d3;
+    --moon-dark: #d4a574;
+    --wave: #7eb8d8;
+    --text: #2d2d3f;
+    --text-light: #6b6b7b;
+    --card: #ffffff;
+    --bg: #faf5f0;
+    --radius: 16px;
+    --shadow: 0 8px 32px rgba(0,0,0,0.08);
+  }
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  body {
+    font-family: -apple-system, "PingFang SC", "Microsoft YaHei", system-ui, sans-serif;
+    background: var(--bg);
+    color: var(--text);
+    min-height: 100vh;
+    padding: 0;
+    line-height: 1.6;
+  }
+  /* ===== HEADER ===== */
+  .header {
+    background: linear-gradient(135deg, #e74c6f 0%, #c03952 50%, #a83245 100%);
+    color: white;
+    padding: 36px 20px 28px;
+    text-align: center;
+    position: relative;
+    overflow: hidden;
+  }
+  .header::after {
+    content: "🦀";
+    position: absolute;
+    right: -10px;
+    bottom: -20px;
+    font-size: 120px;
+    opacity: 0.12;
+    transform: rotate(-10deg);
+  }
+  .header h1 { font-size: 26px; font-weight: 700; letter-spacing: 2px; }
+  .header p { font-size: 14px; opacity: 0.85; margin-top: 6px; }
+  .header .zodiac {
+    display: inline-block;
+    background: rgba(255,255,255,0.2);
+    border-radius: 20px;
+    padding: 4px 16px;
+    font-size: 13px;
+    margin-top: 10px;
+    backdrop-filter: blur(4px);
+  }
+  /* ===== TABS ===== */
+  .tabs {
+    display: flex;
+    background: var(--card);
+    border-bottom: 1px solid #eee;
+    position: sticky;
+    top: 0;
+    z-index: 50;
+  }
+  .tabs button {
+    flex: 1;
+    border: none;
+    background: none;
+    padding: 14px 8px;
+    font-size: 15px;
+    font-weight: 500;
+    color: var(--text-light);
+    cursor: pointer;
+    position: relative;
+    transition: all 0.2s;
+  }
+  .tabs button.active {
+    color: var(--crab);
+    font-weight: 600;
+  }
+  .tabs button.active::after {
+    content: "";
+    position: absolute;
+    bottom: 0;
+    left: 20%;
+    right: 20%;
+    height: 3px;
+    background: var(--crab);
+    border-radius: 3px 3px 0 0;
+  }
+  /* ===== CONTAINER ===== */
+  .container {
+    max-width: 640px;
+    margin: 0 auto;
+    padding: 16px 16px 100px;
+  }
+  .tab-content { display: none; }
+  .tab-content.active { display: block; }
+
+  /* ===== PROGRESS ===== */
+  .progress-wrap {
+    background: var(--card);
+    border-radius: var(--radius);
+    padding: 16px 20px;
+    margin-bottom: 16px;
+    box-shadow: var(--shadow);
+  }
+  .progress-bar-bg {
+    height: 6px;
+    background: #eee;
+    border-radius: 3px;
+    overflow: hidden;
+    margin-top: 8px;
+  }
+  .progress-bar-fill {
+    height: 100%;
+    background: linear-gradient(90deg, var(--crab), var(--moon-dark));
+    border-radius: 3px;
+    transition: width 0.4s ease;
+    width: 0%;
+  }
+  .progress-text { font-size: 14px; color: var(--text-light); }
+  .progress-text span { color: var(--crab); font-weight: 600; }
+
+  /* ===== QUESTION CARD ===== */
+  .q-card {
+    background: var(--card);
+    border-radius: var(--radius);
+    padding: 20px;
+    margin-bottom: 14px;
+    box-shadow: var(--shadow);
+    transition: transform 0.15s;
+  }
+  .q-card:not(.answered) { border-left: 4px solid var(--crab); }
+  .q-card.answered { border-left: 4px solid #4caf50; opacity: 0.88; }
+  .q-number {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 28px;
+    height: 28px;
+    border-radius: 50%;
+    background: var(--crab-light);
+    color: var(--crab);
+    font-size: 13px;
+    font-weight: 700;
+    margin-right: 10px;
+    flex-shrink: 0;
+  }
+  .q-title {
+    display: flex;
+    align-items: flex-start;
+    gap: 4px;
+    font-size: 16px;
+    font-weight: 600;
+    margin-bottom: 4px;
+  }
+  .q-hint {
+    font-size: 13px;
+    color: var(--text-light);
+    margin: 2px 0 12px 38px;
+  }
+  .q-required {
+    color: var(--crab);
+    font-size: 13px;
+    margin-left: 4px;
+  }
+  /* inputs */
+  .q-card textarea,
+  .q-card input[type="text"] {
+    width: 100%;
+    border: 1.5px solid #e0e0e0;
+    border-radius: 10px;
+    padding: 12px 14px;
+    font-size: 15px;
+    font-family: inherit;
+    transition: border-color 0.2s;
+    background: #fafafa;
+    resize: vertical;
+  }
+  .q-card textarea:focus,
+  .q-card input[type="text"]:focus {
+    outline: none;
+    border-color: var(--crab);
+    background: white;
+    box-shadow: 0 0 0 3px rgba(231,76,111,0.1);
+  }
+  .q-card textarea { min-height: 64px; }
+  /* radio / checkbox */
+  .opt-group { display: flex; flex-direction: column; gap: 8px; margin-top: 8px; }
+  .opt-group.horizontal { flex-direction: row; flex-wrap: wrap; gap: 6px; }
+  .opt-label {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    padding: 10px 14px;
+    border: 1.5px solid #e8e8e8;
+    border-radius: 10px;
+    cursor: pointer;
+    transition: all 0.15s;
+    font-size: 15px;
+  }
+  .opt-label:hover { border-color: var(--crab); background: #fff5f7; }
+  .opt-label input:checked + span { color: var(--crab); font-weight: 600; }
+  .opt-label:has(input:checked) {
+    border-color: var(--crab);
+    background: var(--crab-light);
+  }
+  .opt-label input { display: none; }
+  .opt-label .radio-dot {
+    width: 20px;
+    height: 20px;
+    border: 2px solid #ccc;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+    transition: all 0.15s;
+  }
+  .opt-label input:checked + .radio-dot {
+    border-color: var(--crab);
+    background: var(--crab);
+  }
+  .opt-label input:checked + .radio-dot::after {
+    content: "✓";
+    color: white;
+    font-size: 12px;
+    font-weight: 700;
+  }
+  .opt-label .checkbox-square {
+    width: 20px;
+    height: 20px;
+    border: 2px solid #ccc;
+    border-radius: 4px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+    transition: all 0.15s;
+  }
+  .opt-label input:checked + .checkbox-square {
+    border-color: var(--crab);
+    background: var(--crab);
+  }
+  .opt-label input:checked + .checkbox-square::after {
+    content: "✓";
+    color: white;
+    font-size: 12px;
+    font-weight: 700;
+  }
+  /* scale */
+  .scale-row {
+    display: flex;
+    justify-content: space-between;
+    gap: 4px;
+    margin-top: 8px;
+  }
+  .scale-btn {
+    flex: 1;
+    aspect-ratio: 1;
+    max-width: 48px;
+    border: 1.5px solid #e0e0e0;
+    border-radius: 10px;
+    background: #fafafa;
+    font-size: 14px;
+    font-weight: 500;
+    color: var(--text-light);
+    cursor: pointer;
+    transition: all 0.15s;
+  }
+  .scale-btn:hover { border-color: var(--crab); }
+  .scale-btn.selected {
+    background: var(--crab);
+    border-color: var(--crab);
+    color: white;
+  }
+  .scale-labels {
+    display: flex;
+    justify-content: space-between;
+    font-size: 11px;
+    color: var(--text-light);
+    margin-top: 4px;
+    padding: 0 2px;
+  }
+
+  /* ===== BUTTONS ===== */
+  .btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 6px;
+    border: none;
+    border-radius: 12px;
+    padding: 14px 28px;
+    font-size: 16px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: all 0.2s;
+  }
+  .btn-primary {
+    background: linear-gradient(135deg, var(--crab), #c03952);
+    color: white;
+    width: 100%;
+    box-shadow: 0 4px 16px rgba(231,76,111,0.35);
+  }
+  .btn-primary:hover { transform: translateY(-1px); box-shadow: 0 6px 20px rgba(231,76,111,0.45); }
+  .btn-primary:active { transform: translateY(0); }
+  .btn-primary:disabled {
+    opacity: 0.5;
+    cursor: not-allowed;
+    transform: none;
+    box-shadow: none;
+  }
+  .btn-secondary {
+    background: var(--card);
+    color: var(--text);
+    border: 1.5px solid #ddd;
+  }
+  .btn-secondary:hover { border-color: var(--crab); color: var(--crab); }
+  .btn-small {
+    padding: 8px 16px;
+    font-size: 13px;
+    border-radius: 8px;
+  }
+  .btn-danger {
+    background: #fff0f0;
+    color: #d32f2f;
+    border: 1px solid #ffcdd2;
+  }
+  .btn-danger:hover { background: #ffebee; }
+
+  .submit-area {
+    margin-top: 24px;
+    padding-top: 20px;
+    border-top: 2px dashed #eee;
+  }
+  .submit-note {
+    text-align: center;
+    font-size: 13px;
+    color: var(--text-light);
+    margin-top: 10px;
+  }
+
+  /* ===== RESULTS ===== */
+  .result-section {
+    margin-bottom: 24px;
+  }
+  .result-section h3 {
+    font-size: 18px;
+    font-weight: 700;
+    color: var(--crab);
+    margin-bottom: 12px;
+    padding-bottom: 8px;
+    border-bottom: 2px solid var(--crab-light);
+    display: flex;
+    align-items: center;
+    gap: 8px;
+  }
+  .result-item {
+    background: var(--card);
+    border-radius: 12px;
+    padding: 14px 16px;
+    margin-bottom: 10px;
+    box-shadow: 0 2px 8px rgba(0,0,0,0.04);
+    border-left: 3px solid var(--crab-light);
+  }
+  .result-item .ri-q {
+    font-size: 14px;
+    font-weight: 600;
+    color: var(--text);
+    margin-bottom: 4px;
+  }
+  .result-item .ri-hint {
+    font-size: 12px;
+    color: var(--text-light);
+    margin-bottom: 4px;
+  }
+  .result-item .ri-a {
+    font-size: 15px;
+    color: var(--crab);
+    font-weight: 500;
+    padding: 6px 10px;
+    background: var(--crab-light);
+    border-radius: 8px;
+    display: inline-block;
+    margin-top: 4px;
+  }
+  .empty-state {
+    text-align: center;
+    padding: 60px 20px;
+    color: var(--text-light);
+  }
+  .empty-state .emoji { font-size: 48px; display: block; margin-bottom: 16px; }
+
+  /* ===== ADMIN ===== */
+  .admin-tools {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    margin-bottom: 20px;
+  }
+  .admin-tools .btn { flex: 1; min-width: 100px; }
+  .answer-entry {
+    background: var(--card);
+    border-radius: 12px;
+    padding: 16px;
+    margin-bottom: 12px;
+    box-shadow: 0 2px 8px rgba(0,0,0,0.04);
+    border-left: 4px solid #4caf50;
+  }
+  .answer-entry .ae-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 8px;
+    font-size: 13px;
+    color: var(--text-light);
+  }
+  .answer-entry .ae-name { font-weight: 600; color: var(--text); }
+  .answer-entry .ae-actions { display: flex; gap: 6px; }
+  .answer-entry details { margin-top: 8px; }
+  .answer-entry details summary {
+    cursor: pointer;
+    font-size: 14px;
+    color: var(--crab);
+    font-weight: 500;
+  }
+  .answer-entry details .ae-answers { margin-top: 8px; }
+
+  /* ===== RESPONSIVE ===== */
+  @media (max-width: 480px) {
+    .header h1 { font-size: 22px; }
+    .q-title { font-size: 15px; }
+    .scale-row { gap: 2px; }
+    .scale-btn { font-size: 13px; }
+    .admin-tools .btn { min-width: 80px; font-size: 12px; padding: 10px 12px; }
+  }
+
+  /* ===== TOAST ===== */
+  .toast {
+    position: fixed;
+    bottom: 30px;
+    left: 50%;
+    transform: translateX(-50%) translateY(80px);
+    background: #333;
+    color: white;
+    padding: 12px 24px;
+    border-radius: 12px;
+    font-size: 14px;
+    opacity: 0;
+    transition: all 0.3s;
+    z-index: 999;
+    pointer-events: none;
+    white-space: nowrap;
+  }
+  .toast.show {
+    opacity: 1;
+    transform: translateX(-50%) translateY(0);
+  }
+
+  /* ===== EDIT MODAL ===== */
+  .modal-overlay {
+    display: none;
+    position: fixed;
+    inset: 0;
+    background: rgba(0,0,0,0.4);
+    z-index: 200;
+    align-items: center;
+    justify-content: center;
+    padding: 20px;
+  }
+  .modal-overlay.active { display: flex; }
+  .modal {
+    background: var(--card);
+    border-radius: var(--radius);
+    padding: 24px;
+    max-width: 500px;
+    width: 100%;
+    max-height: 80vh;
+    overflow-y: auto;
+    box-shadow: 0 16px 48px rgba(0,0,0,0.2);
+  }
+  .modal h2 { font-size: 20px; margin-bottom: 16px; color: var(--crab); }
+  .modal .modal-actions {
+    display: flex;
+    gap: 10px;
+    margin-top: 16px;
+  }
+  .modal .modal-actions .btn { flex: 1; }
+</style>
+</head>
+<body>
+
+<!-- ===== HEADER ===== -->
+<div class="header">
+  <h1>💕 梁曾捷-亲亲男友-专属情侣问卷</h1>
+  <p>这是我们的小问卷 · 让我更懂你 🥰</p>
+</div>
+
+<!-- ===== TABS ===== -->
+<div class="tabs" id="tabs">
+  <button class="active" data-tab="fill">📝 填写问卷</button>
+  <button data-tab="results">📊 查看答案</button>
+  <button data-tab="admin">⚙️ 管理</button>
+</div>
+
+<!-- ===== CONTAINER ===== -->
+<div class="container">
+
+  <!-- ===== TAB: FILL ===== -->
+  <div class="tab-content active" id="tab-fill">
+    <div class="progress-wrap">
+      <div class="progress-text">已完成 <span id="progress-count">0</span> / <span id="progress-total">0</span> 题</div>
+      <div class="progress-bar-bg"><div class="progress-bar-fill" id="progress-bar"></div></div>
+    </div>
+
+    <form id="questionnaire-form" novalidate>
+      <div id="questions-container"></div>
+      <div class="submit-area">
+        <button type="submit" class="btn btn-primary" id="submit-btn">💌 提交问卷 · 让 ta 更懂我</button>
+        <div class="submit-note">提交后答案会保存在本地，可前往「查看答案」浏览</div>
+      </div>
+    </form>
+  </div>
+
+  <!-- ===== TAB: RESULTS ===== -->
+  <div class="tab-content" id="tab-results">
+    <div id="results-container">
+      <div class="empty-state">
+        <span class="emoji">📭</span>
+        <h3>还没有提交记录</h3>
+        <p style="margin-top:6px;color:var(--text-light);font-size:14px;">填写问卷并提交后，答案会在这里显示 🦀</p>
+      </div>
+    </div>
+  </div>
+
+  <!-- ===== TAB: ADMIN ===== -->
+  <div class="tab-content" id="tab-admin">
+    <h2 style="font-size:20px;font-weight:700;margin-bottom:12px;">⚙️ 问卷管理</h2>
+    <p style="font-size:14px;color:var(--text-light);margin-bottom:16px;">导出/导入数据、清空记录、微调问题</p>
+
+    <div class="admin-tools">
+      <button class="btn btn-secondary btn-small" onclick="exportData()">📤 导出数据</button>
+      <button class="btn btn-secondary btn-small" onclick="document.getElementById('import-input').click()">📥 导入数据</button>
+      <input type="file" id="import-input" accept=".json" style="display:none" onchange="importData(event)">
+      <button class="btn btn-danger btn-small" onclick="clearAll()">🗑️ 清空</button>
+    </div>
+
+    <h3 style="font-size:16px;font-weight:600;margin:20px 0 10px;">🖊️ 微调问卷题目</h3>
+    <p style="font-size:13px;color:var(--text-light);margin-bottom:12px;">编辑以下 JSON 即可增删改题目。格式：[{ id, type, question, hint?, required?, options?, scaleMax? }]</p>
+    <textarea id="questions-json" style="width:100%;min-height:300px;border:1.5px solid #ddd;border-radius:10px;padding:12px;font-family:monospace;font-size:13px;resize:vertical;"></textarea>
+    <button class="btn btn-primary" style="margin-top:10px;" onclick="applyQuestionsEdit()">✅ 应用修改</button>
+    <p style="font-size:12px;color:var(--text-light);margin-top:6px;">⚠️ 应用后会重置当前填写进度，但已提交的答案不受影响</p>
+  </div>
+
+</div>
+
+<!-- ===== TOAST ===== -->
+<div class="toast" id="toast"></div>
+
+<!-- ===== EDIT MODAL ===== -->
+<div class="modal-overlay" id="edit-modal">
+  <div class="modal">
+    <h2 id="modal-title">编辑问题</h2>
+    <div id="modal-body"></div>
+    <div class="modal-actions">
+      <button class="btn btn-secondary btn-small" onclick="closeModal()">取消</button>
+      <button class="btn btn-primary btn-small" id="modal-save" onclick="saveModal()">保存</button>
+    </div>
+  </div>
+</div>
+
+<script>
+// ============================================================
+//  QUESTIONNAIRE DATA
+// ============================================================
+
+const DEFAULT_QUESTIONS = [
+  // ── 第一部分：关于你 ──
+  {
+    id: "name",
+    type: "text",
+    question: "你的名字/昵称是？",
+    hint: "你希望我怎么称呼你 🥰",
+    required: true
+  },
+
+  // ── 第二部分：关于我们（深入了解）──
+  {
+    id: "disliked_trait",
+    type: "text",
+    question: "你最受不了对方的缺点是？",
+    hint: "放心大胆说，我想成为更好的人",
+    required: true
+  },
+  {
+    id: "liked_trait",
+    type: "text",
+    question: "你最喜欢对方的优点是？",
+    hint: "每次想到都会偷偷笑的那种 ✨",
+    required: true
+  },
+  {
+    id: "most_touching",
+    type: "text",
+    question: "对方做过最让你心动/暖心的一件事是？",
+    hint: "那个瞬间你还记得吗 🥺💕",
+    required: true
+  },
+  {
+    id: "biggest_change",
+    type: "text",
+    question: "在一起后你最大的改变是？",
+    hint: "有发现自己变得不一样了吗？",
+    required: true
+  },
+  {
+    id: "cute_moment",
+    type: "text",
+    question: "平时相处中，对方哪个瞬间让你觉得超可爱？",
+    hint: "比如某个表情、某句话、某个小动作 🥹",
+    required: true
+  },
+
+  // ── 第三部分：相处与观念 ──
+  {
+    id: "date_scene",
+    type: "radio",
+    question: "约会偏爱的场景是？",
+    options: [
+      "🏠 在家窝着，温馨二人世界",
+      "🌳 户外散步/接触自然",
+      "🍽️ 美食探店/有意思的餐厅",
+      "🎬 看电影/看展/文艺活动",
+      "🗺️ 探索新地方，说走就走",
+      "🎮 一起做喜欢的事（游戏/手工等）"
+    ],
+    required: true
+  },
+  {
+    id: "little_things",
+    type: "text",
+    question: "你最想和对方一起完成的小事是？",
+    hint: "哪怕很小很日常的事也可以 🥰",
+    required: true
+  },
+  {
+    id: "love_priority",
+    type: "checkbox",
+    question: "你认为恋爱中最重要的是什么？（选1-3项）",
+    options: [
+      "🤝 信任与坦诚",
+      "💬 有效沟通",
+      "🫂 陪伴与支持",
+      "💖 理解与包容",
+      "👏 尊重彼此",
+      "🌱 共同成长",
+      "😂 快乐和轻松"
+    ],
+    required: true
+  },
+  {
+    id: "argue_hope",
+    type: "text",
+    question: "吵架时你希望对方怎么做？",
+    hint: "你希望ta第一时间哄你，还是给你空间冷静？",
+    required: true
+  },
+  {
+    id: "argue_hate",
+    type: "checkbox",
+    question: "吵架时你最讨厌对方的行为是？（可多选）",
+    options: [
+      "📵 冷暴力/不回消息",
+      "🗣️ 大声吼叫/情绪失控",
+      "🧊 敷衍了事/不想沟通",
+      "⏪ 翻旧账",
+      "🚪 摔门而去/直接走人",
+      "💔 说狠话伤人",
+      "🙅 拒绝沟通/逃避问题"
+    ],
+    required: true
+  },
+  {
+    id: "argue_forbidden",
+    type: "text",
+    question: "吵架也不能提的禁忌话语是？",
+    hint: "哪些话一旦说出来会让你真的很难过……",
+    required: false
+  },
+  {
+    id: "money_view",
+    type: "radio",
+    question: "恋爱消费观你更认同？",
+    options: [
+      "🤝 轮流买单，差不多平衡",
+      "👨 男生多承担一些",
+      "👩 女生多承担一些",
+      "💰 AA制，各付各的",
+      "💎 不计较，开心就好",
+      "📋 根据收入比例分担"
+    ],
+    required: true
+  },
+
+  // ── 第四部分：未来与期许 ──
+  {
+    id: "security",
+    type: "radio",
+    question: "和对方在一起，你有安全感吗？",
+    options: [
+      "✅ 有，很安心",
+      "🔄 大部分时候有，偶尔会不安",
+      "❓ 说不上来，还在感受中",
+      "❌ 有时会感到不安"
+    ],
+    required: true
+  },
+  {
+    id: "security_reason",
+    type: "text",
+    question: "（接上题）如果缺乏安全感，是什么原因呢？",
+    hint: "如果有的话，告诉我原因，我们一起面对 🧡",
+    required: false
+  },
+  {
+    id: "ideal_love",
+    type: "text",
+    question: "你理想中的恋爱状态是什么样的？",
+    hint: "描述一下你心中最舒服的恋爱画面吧 ✨",
+    required: true
+  },
+  {
+    id: "travel_dest",
+    type: "text",
+    question: "未来最想和对方一起去的旅行目的地是？",
+    hint: "可以是具体城市，也可以是一种旅行方式 🗺️",
+    required: false
+  },
+  {
+    id: "wish_for_us",
+    type: "text",
+    question: "你对于这段感情最大的期许是？",
+    hint: "你希望我们变成什么样的一对？",
+    required: true
+  },
+  {
+    id: "score",
+    type: "scale",
+    question: "如果满分 10 分，你给我们的感情打几分？",
+    scaleMax: 10,
+    required: true
+  },
+
+  // ── 第五部分：最后的话 ──
+  {
+    id: "three_words",
+    type: "text",
+    question: "用三个词形容我在你心里的样子",
+    hint: "第一个蹦进你脑海的三个词是什么 🥺",
+    required: true
+  },
+  {
+    id: "most_touching_words",
+    type: "text",
+    question: "对方说过最让你感动的一句话是？",
+    hint: "那句话你还记得吗？写下来吧 💌",
+    required: true
+  },
+  {
+    id: "one_wish",
+    type: "text",
+    question: "假如可以实现一个愿望，你的愿望是？",
+    hint: "关于我们之间的愿望 ✨",
+    required: false
+  },
+  {
+    id: "do_for_you",
+    type: "text",
+    question: "你最想为对方做的一件事是？",
+    hint: "哪怕很小的事，只要是你想为 ta 做的",
+    required: true
+  },
+  {
+    id: "final_words",
+    type: "text",
+    question: "最后，对对方说一句心里话吧",
+    hint: "任何你想说的——一句承诺、一个秘密、一句我爱你 💕",
+    required: true
+  }
+];
+
+// ============================================================
+//  STATE
+// ============================================================
+
+let questions = [];
+let answers = {};           // current form state
+let submissions = [];       // array of { name, date, answers: {} }
+
+function loadState() {
+  try {
+    const q = localStorage.getItem("crab_questions");
+    questions = q ? JSON.parse(q) : JSON.parse(JSON.stringify(DEFAULT_QUESTIONS));
+    const s = localStorage.getItem("crab_submissions");
+    submissions = s ? JSON.parse(s) : [];
+  } catch(e) {
+    questions = JSON.parse(JSON.stringify(DEFAULT_QUESTIONS));
+    submissions = [];
+  }
+}
+
+function saveQuestions() {
+  localStorage.setItem("crab_questions", JSON.stringify(questions));
+}
+
+function saveSubmissions() {
+  localStorage.setItem("crab_submissions", JSON.stringify(submissions));
+}
+
+// ============================================================
+//  RENDER
+// ============================================================
+
+function renderForm() {
+  const c = document.getElementById("questions-container");
+  c.innerHTML = "";
+  document.getElementById("progress-total").textContent = questions.length;
+
+  questions.forEach((q, i) => {
+    const div = document.createElement("div");
+    div.className = "q-card" + (answers[q.id] ? " answered" : "");
+    div.id = "q-" + q.id;
+
+    let inputHTML = "";
+    const val = answers[q.id] || "";
+
+    switch (q.type) {
+      case "text":
+        inputHTML = `<textarea rows="3" placeholder="写下你的想法…" data-id="${q.id}">${val}</textarea>`;
+        break;
+
+      case "radio":
+        inputHTML = `<div class="opt-group">`;
+        q.options.forEach(o => {
+          const checked = val === o ? "checked" : "";
+          inputHTML += `<label class="opt-label">
+            <input type="radio" name="q_${q.id}" value="${escapeHtml(o)}" ${checked} data-id="${q.id}">
+            <span class="radio-dot"></span><span>${o}</span>
+          </label>`;
+        });
+        inputHTML += `</div>`;
+        break;
+
+      case "checkbox":
+        const selected = Array.isArray(val) ? val : [];
+        inputHTML = `<div class="opt-group">`;
+        q.options.forEach(o => {
+          const checked = selected.includes(o) ? "checked" : "";
+          inputHTML += `<label class="opt-label">
+            <input type="checkbox" value="${escapeHtml(o)}" ${checked} data-id="${q.id}">
+            <span class="checkbox-square"></span><span>${o}</span>
+          </label>`;
+        });
+        inputHTML += `</div>`;
+        break;
+
+      case "scale":
+        const max = q.scaleMax || 5;
+        inputHTML = `<div class="scale-row">`;
+        for (let n = 1; n <= max; n++) {
+          const sel = val == n ? "selected" : "";
+          inputHTML += `<button type="button" class="scale-btn ${sel}" data-id="${q.id}" data-val="${n}">${n}</button>`;
+        }
+        inputHTML += `</div><div class="scale-labels"><span>不同意</span><span>中立</span><span>非常同意</span></div>`;
+        break;
+    }
+
+    const requiredMark = q.required ? '<span class="q-required">*必答</span>' : '<span class="q-required" style="color:var(--text-light);font-weight:400;">选填</span>';
+
+    div.innerHTML = `
+      <div class="q-title"><span class="q-number">${i+1}</span><span>${escapeHtml(q.question)} ${requiredMark}</span></div>
+      ${q.hint ? `<div class="q-hint">💡 ${escapeHtml(q.hint)}</div>` : ""}
+      ${inputHTML}
+    `;
+    c.appendChild(div);
+
+    // Attach events
+    if (q.type === "text") {
+      const ta = div.querySelector("textarea");
+      ta.addEventListener("input", () => {
+        answers[q.id] = ta.value;
+        updateProgress();
+      });
+    } else if (q.type === "radio") {
+      div.querySelectorAll("input[type=radio]").forEach(el => {
+        el.addEventListener("change", () => {
+          if (el.checked) answers[q.id] = el.value;
+          updateProgress();
+        });
+      });
+    } else if (q.type === "checkbox") {
+      div.querySelectorAll("input[type=checkbox]").forEach(el => {
+        el.addEventListener("change", () => {
+          const checked = div.querySelectorAll("input[type=checkbox]:checked");
+          answers[q.id] = Array.from(checked).map(c => c.value);
+          // don't update progress per checkbox — call on form-level
+        });
+      });
+    } else if (q.type === "scale") {
+      div.querySelectorAll(".scale-btn").forEach(btn => {
+        btn.addEventListener("click", () => {
+          div.querySelectorAll(".scale-btn").forEach(b => b.classList.remove("selected"));
+          btn.classList.add("selected");
+          answers[q.id] = parseInt(btn.dataset.val);
+          updateProgress();
+        });
+      });
+    }
+  });
+
+  updateProgress();
+}
+
+function renderResults() {
+  const c = document.getElementById("results-container");
+  // Also show latest submission if any
+  if (submissions.length === 0) {
+    c.innerHTML = `<div class="empty-state"><span class="emoji">📭</span><h3>还没有提交记录</h3><p style="margin-top:6px;color:var(--text-light);font-size:14px;">填写问卷并提交后，答案会在这里显示 🦀</p></div>`;
+    return;
+  }
+
+  const latest = submissions[submissions.length - 1];
+  // Group questions by category
+  const groups = [
+    { title: "📋 关于你", ids: ["name"] },
+    { title: "💞 深入了解", ids: ["disliked_trait","liked_trait","most_touching","biggest_change","cute_moment"] },
+    { title: "🌿 相处与观念", ids: ["date_scene","little_things","love_priority","argue_hope","argue_hate","argue_forbidden","money_view"] },
+    { title: "🌟 未来与期许", ids: ["security","security_reason","ideal_love","travel_dest","wish_for_us","score"] },
+    { title: "💌 最后的话", ids: ["three_words","most_touching_words","one_wish","do_for_you","final_words"] }
+  ];
+
+  let html = `<div style="margin-bottom:20px;padding:16px;background:var(--card);border-radius:var(--radius);box-shadow:var(--shadow);display:flex;justify-content:space-between;align-items:center;">
+    <div><strong>🕐 最新提交</strong><br><span style="font-size:13px;color:var(--text-light);">${escapeHtml(latest.name)} · ${latest.date}</span></div>
+    <span style="font-size:13px;color:var(--text-light);">共 ${submissions.length} 次提交</span>
+  </div>`;
+
+  groups.forEach(g => {
+    const items = g.ids.map(id => {
+      const q = questions.find(qq => qq.id === id);
+      if (!q) return "";
+      const a = latest.answers[id];
+      if (a === undefined || a === null || a === "") return "";
+      let display = Array.isArray(a) ? a.join(", ") : a;
+      return `<div class="result-item"><div class="ri-q">${escapeHtml(q.question)}</div>
+        ${q.hint ? `<div class="ri-hint">${escapeHtml(q.hint)}</div>` : ""}
+        <div class="ri-a">${escapeHtml(String(display))}</div></div>`;
+    }).filter(x => x).join("");
+
+    if (!items) return;
+    html += `<div class="result-section"><h3>${g.title}</h3>${items}</div>`;
+  });
+
+  // Summary
+  const answeredCount = Object.keys(latest.answers).filter(k => {
+    const v = latest.answers[k];
+    return v !== undefined && v !== null && v !== "";
+  }).length;
+
+  html += `<div style="text-align:center;padding:20px;background:var(--card);border-radius:var(--radius);box-shadow:var(--shadow);">
+    <div style="font-size:32px;">💖</div>
+    <p style="font-size:14px;color:var(--text-light);margin-top:8px;">${escapeHtml(latest.name)} 完成了 ${answeredCount} 道题的真心回答</p>
+  </div>`;
+
+  c.innerHTML = html;
+}
+
+function renderAdmin() {
+  // JSON editor
+  document.getElementById("questions-json").value = JSON.stringify(questions, null, 2);
+
+  // Submission history
+  const c = document.getElementById("tab-admin");
+  // Remove old history container if exists
+  const old = document.getElementById("admin-history");
+  if (old) old.remove();
+
+  const histDiv = document.createElement("div");
+  histDiv.id = "admin-history";
+
+  if (submissions.length === 0) {
+    histDiv.innerHTML = `<div style="text-align:center;padding:30px;color:var(--text-light);font-size:14px;">暂无提交记录</div>`;
+  } else {
+    let html = `<h3 style="font-size:16px;font-weight:600;margin:20px 0 10px;">📋 提交历史（${submissions.length} 次）</h3>`;
+    submissions.forEach((sub, idx) => {
+      const answered = Object.keys(sub.answers).filter(k => sub.answers[k] !== "" && sub.answers[k] !== undefined && sub.answers[k] !== null).length;
+      html += `<div class="answer-entry">
+        <div class="ae-header">
+          <span><span class="ae-name">${escapeHtml(sub.name)}</span> · ${sub.date} · ${answered}题已答</span>
+          <div class="ae-actions">
+            <button class="btn btn-secondary btn-small" onclick="deleteSubmission(${idx})">删除</button>
+          </div>
+        </div>
+        <details>
+          <summary>查看详细答案</summary>
+          <div class="ae-answers" id="detail-${idx}"></div>
+        </details>
+      </div>`;
+    });
+    histDiv.innerHTML = html;
+    // Fill details
+    submissions.forEach((sub, idx) => {
+      const detailDiv = document.getElementById("detail-" + idx);
+      if (!detailDiv) return;
+      let html = "";
+      questions.forEach(q => {
+        const a = sub.answers[q.id];
+        if (a === undefined || a === null || a === "") return;
+        let display = Array.isArray(a) ? a.join("、") : a;
+        html += `<div class="result-item"><div class="ri-q">${escapeHtml(q.question)}</div>
+          <div class="ri-a">${escapeHtml(String(display))}</div></div>`;
+      });
+      detailDiv.innerHTML = html || "<p style='color:var(--text-light);font-size:13px;'>无答案</p>";
+    });
+  }
+
+  // Insert history after the "应用修改" button
+  const applyBtn = c.querySelector("button.btn-primary");
+  if (applyBtn && applyBtn.parentNode) {
+    applyBtn.parentNode.insertBefore(histDiv, applyBtn.nextSibling);
+  } else {
+    c.appendChild(histDiv);
+  }
+
+  // Tab switching event rebinding? Already handled globally.
+}
+
+// ============================================================
+//  PROGRESS
+// ============================================================
+
+function updateProgress() {
+  let count = 0;
+  questions.forEach(q => {
+    const a = answers[q.id];
+    if (q.required && (a === undefined || a === null || a === "" || (Array.isArray(a) && a.length === 0))) return;
+    if (!q.required && (a === undefined || a === null || a === "" || (Array.isArray(a) && a.length === 0))) {
+      // optional empty still counts as "answered" for progress purposes
+      count++;
+      return;
+    }
+    count++;
+  });
+  document.getElementById("progress-count").textContent = count;
+  const total = questions.length;
+  const pct = total ? Math.round((count / total) * 100) : 0;
+  document.getElementById("progress-bar").style.width = pct + "%";
+
+  // Update card styles
+  questions.forEach(q => {
+    const card = document.getElementById("q-" + q.id);
+    if (!card) return;
+    const a = answers[q.id];
+    const filled = a !== undefined && a !== null && a !== "" && (!Array.isArray(a) || a.length > 0);
+    card.classList.toggle("answered", filled);
+  });
+}
+
+// ============================================================
+//  SUBMIT
+// ============================================================
+
+document.getElementById("questionnaire-form").addEventListener("submit", (e) => {
+  e.preventDefault();
+
+  // Check required
+  let missing = [];
+  questions.forEach(q => {
+    if (!q.required) return;
+    const a = answers[q.id];
+    if (a === undefined || a === null || a === "" || (Array.isArray(a) && a.length === 0)) {
+      missing.push(q.question);
+    }
+  });
+
+  if (missing.length > 0) {
+    showToast("⚠️ 还有 " + missing.length + " 道必答题未完成，请检查");
+    // Highlight first missing
+    const firstQ = questions.find(q => {
+      const a = answers[q.id];
+      return q.required && (a === undefined || a === null || a === "" || (Array.isArray(a) && a.length === 0));
+    });
+    if (firstQ) {
+      const card = document.getElementById("q-" + firstQ.id);
+      if (card) {
+        card.scrollIntoView({ behavior: "smooth", block: "center" });
+        card.style.borderLeftColor = "#ff5722";
+        setTimeout(() => { card.style.borderLeftColor = ""; }, 2000);
+      }
+    }
+    return;
+  }
+
+  // Gather complete ans
+  const submission = {
+    name: answers["name"] || "匿名",
+    date: new Date().toLocaleString("zh-CN", { timeZone: "Asia/Shanghai" }),
+    answers: JSON.parse(JSON.stringify(answers))
+  };
+
+  submissions.push(submission);
+  saveSubmissions();
+
+  showToast("✅ 提交成功！💕 答案已保存");
+
+  // Show results tab
+  renderResults();
+  switchTab("results");
+});
+
+// ============================================================
+//  TABS
+// ============================================================
+
+document.querySelectorAll(".tabs button").forEach(btn => {
+  btn.addEventListener("click", () => {
+    const tab = btn.dataset.tab;
+    switchTab(tab);
+  });
+});
+
+function switchTab(tab) {
+  document.querySelectorAll(".tabs button").forEach(b => b.classList.toggle("active", b.dataset.tab === tab));
+  document.querySelectorAll(".tab-content").forEach(tc => tc.classList.toggle("active", tc.id === "tab-" + tab));
+
+  if (tab === "results") renderResults();
+  if (tab === "admin") renderAdmin();
+}
+
+// ============================================================
+//  ADMIN TOOLS
+// ============================================================
+
+function exportData() {
+  const data = {
+    version: 1,
+    exportedAt: new Date().toISOString(),
+    questions: questions,
+    submissions: submissions
+  };
+  const blob = new Blob([JSON.stringify(data, null, 2)], { type: "application/json" });
+  const url = URL.createObjectURL(blob);
+  const a = document.createElement("a");
+  a.href = url;
+  a.download = "巨蟹问卷数据_" + new Date().toISOString().slice(0,10) + ".json";
+  a.click();
+  URL.revokeObjectURL(url);
+  showToast("📤 数据已导出");
+}
+
+function importData(event) {
+  const file = event.target.files[0];
+  if (!file) return;
+  const reader = new FileReader();
+  reader.onload = (e) => {
+    try {
+      const data = JSON.parse(e.target.result);
+      if (!data.questions || !data.submissions) {
+        showToast("❌ 文件格式不正确");
+        return;
+      }
+      if (!confirm("导入将覆盖现有问卷和提交数据，确认？")) return;
+      questions = data.questions;
+      submissions = data.submissions;
+      saveQuestions();
+      saveSubmissions();
+      answers = {};
+      renderForm();
+      renderResults();
+      renderAdmin();
+      showToast("✅ 数据导入成功");
+    } catch(err) {
+      showToast("❌ 导入失败: " + err.message);
+    }
+  };
+  reader.readAsText(file);
+  event.target.value = "";
+}
+
+function clearAll() {
+  if (!confirm("确定清空所有提交数据？（问卷题目不受影响）")) return;
+  submissions = [];
+  saveSubmissions();
+  renderResults();
+  renderAdmin();
+  showToast("🗑️ 已清空所有提交记录");
+}
+
+function deleteSubmission(idx) {
+  if (!confirm("确定删除这条提交记录？")) return;
+  submissions.splice(idx, 1);
+  saveSubmissions();
+  renderResults();
+  renderAdmin();
+  showToast("已删除");
+}
+
+function applyQuestionsEdit() {
+  try {
+    const newQ = JSON.parse(document.getElementById("questions-json").value);
+    if (!Array.isArray(newQ) || newQ.length === 0) {
+      showToast("❌ 无效的题目列表");
+      return;
+    }
+    // validate structure
+    newQ.forEach((q, i) => {
+      if (!q.id || !q.type || !q.question) throw new Error("第" + (i+1) + "题缺少 id/type/question");
+      if (!["text","radio","checkbox","scale"].includes(q.type)) throw new Error("第" + (i+1) + "题 type 值无效");
+    });
+    if (!confirm("应用新题目后，当前填写进度会重置，确定？")) return;
+    questions = newQ;
+    saveQuestions();
+    answers = {};
+    renderForm();
+    renderAdmin();
+    showToast("✅ 问卷已更新");
+  } catch(err) {
+    showToast("❌ JSON 格式错误: " + err.message);
+  }
+}
+
+// ============================================================
+//  MODAL (for editing individual questions)
+// ============================================================
+
+function closeModal() {
+  document.getElementById("edit-modal").classList.remove("active");
+}
+
+// ============================================================
+//  UTILITY
+// ============================================================
+
+function escapeHtml(s) {
+  if (typeof s !== "string") return s;
+  return s.replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;").replace(/"/g,"&quot;");
+}
+
+function showToast(msg) {
+  const t = document.getElementById("toast");
+  t.textContent = msg;
+  t.classList.add("show");
+  clearTimeout(t._hide);
+  t._hide = setTimeout(() => t.classList.remove("show"), 2500);
+}
+
+// ============================================================
+//  INIT
+// ============================================================
+
+loadState();
+renderForm();
+renderResults();
+renderAdmin();
+</script>
+
+</body>
+</html>
